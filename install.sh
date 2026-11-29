@@ -72,6 +72,23 @@ if command -v xfconf-query >/dev/null; then
   xfconf-query -c xfce4-terminal -p /misc-menubar-default -n -t bool -s false   # sin barra de menú
 fi
 
+# ─── Flameshot ───────────────────────────────────────────
+# Desde v14 captura vía xdg-desktop-portal, que en i3 no existe (y el backend
+# GTK no implementa capturas): "Could not locate org.freedesktop.portal.Desktop".
+# Se activa la captura nativa de X11. Solo toca esa clave, el resto del .ini se conserva.
+FLAMESHOT_INI="$HOME/.config/flameshot/flameshot.ini"
+mkdir -p "$(dirname "$FLAMESHOT_INI")"
+if [ ! -f "$FLAMESHOT_INI" ]; then
+  printf '[General]\nuseX11LegacyScreenshot=true\n' > "$FLAMESHOT_INI"
+elif grep -q '^useX11LegacyScreenshot=' "$FLAMESHOT_INI"; then
+  sed -i 's/^useX11LegacyScreenshot=.*/useX11LegacyScreenshot=true/' "$FLAMESHOT_INI"
+elif grep -q '^\[General\]' "$FLAMESHOT_INI"; then
+  sed -i '/^\[General\]/a useX11LegacyScreenshot=true' "$FLAMESHOT_INI"
+else
+  printf '\n[General]\nuseX11LegacyScreenshot=true\n' >> "$FLAMESHOT_INI"
+fi
+info "ok      flameshot (captura X11)"
+
 # ─── Wallpaper ───────────────────────────────────────────
 # Viene con el symlink de i3/; aquí solo se aplica ya si hay sesión gráfica.
 WALLPAPER="$HOME/.config/i3/wallpaper.jpg"

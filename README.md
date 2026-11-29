@@ -57,8 +57,10 @@ Then restart i3 (`Mod+Shift+r`) and open `nvim` once so lazy.nvim installs its p
 | `Mod+Shift+e` | System menu: (l)ock (e)xit (s)uspend (r)eboot (p)oweroff |
 | `Mod+Shift+q` | Close window |
 | `Mod+Shift+c` / `Mod+Shift+r` | Reload / restart i3 |
-| `Print` / `Shift+Print` | Screenshot (area / full screen to clipboard) |
+| `Print` / `Shift+Print` | Screenshot (area / full screen to clipboard)¹ |
 | `Mod+Shift+b` | Bluetooth manager (pair / connect devices) |
+
+¹ Flameshot ≥ 14 captures through xdg-desktop-portal, which i3 doesn't have, so screenshots fail with *Could not locate the `org.freedesktop.portal.Desktop` service*. `install.sh` turns on its native X11 capture (`useX11LegacyScreenshot=true` in `~/.config/flameshot/flameshot.ini`).
 
 Volume, mic, brightness and media keys work out of the box. The bar's tray has icons for network (`nm-applet`) and Bluetooth (`blueman-applet`, started by `dex-autostart`): click to connect or turn it on/off.
 
